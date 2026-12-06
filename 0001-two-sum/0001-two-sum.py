@@ -1,13 +1,11 @@
 class Solution:
-    def twoSum(self, nums: List[int], target: int) -> List[int]:
+    def twoSum(self, nums: list[int], target: int) -> list[int]:
         seen = dict()
-        for index, num in enumerate(nums):
-            key = target - num
+        for i in range(len(nums)):
+            key = target - nums[i]
             if key in seen:
-                return [seen[key], index]
+                return [seen[key], i]
             else:
-                seen[num] = index
-                
+                seen[nums[i]] = i
         return [-1, -1]
-                
         
